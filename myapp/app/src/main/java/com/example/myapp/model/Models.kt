@@ -1,5 +1,7 @@
 package com.example.myapp.model
 
+import com.google.gson.annotations.SerializedName
+
 enum class Rol(val etiqueta: String) {
     TRABAJADOR("Trabajador"),
     ADMINISTRADOR("Administrador")
@@ -14,6 +16,8 @@ data class Usuario(val id: Long, val run: String, val nombre: String, val cargo:
 
 data class Asistencia(
     val id: Long,
+    // En Xano la columna se llama "rut" porque Xano no permite guardar en un campo llamado "run"
+    @SerializedName(value = "rut", alternate = ["run"])
     val run: String,
     val nombre: String,
     val fecha: String,
