@@ -1,0 +1,23 @@
+# Android Studio / Gradle
+.idea/
+*.iml
+.gradle/
+.kotlin/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Firma release: nunca subir la llave ni sus contraseñas
+*.jks
+*.keystore
+keystore.properties
+
+# APK y bundles generados
+*.apk
+*.aab
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
