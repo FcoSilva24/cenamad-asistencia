@@ -67,6 +67,7 @@ fun AdminScreen(usuario: Usuario, onCerrarSesion: () -> Unit, vm: AdminViewModel
 
     MarcoPrincipal(
         iniciales = usuario.iniciales,
+        rol = usuario.rol.etiqueta,
         pestanas = listOf(
             ItemNavegacion("Resumen", Icons.Outlined.Groups),
             ItemNavegacion("Historial", Icons.Outlined.History),
@@ -217,10 +218,4 @@ private fun RegistroManual(vm: AdminViewModel) {
             Text("Guardar asistencia", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
         }
     }
-}
-
-@Composable
-private fun EtiquetaCampo(texto: String) {
-    Text(texto, fontSize = 11.sp, fontWeight = FontWeight.Medium, color = TextoPrincipal)
-    Spacer(Modifier.height(8.dp))
 }

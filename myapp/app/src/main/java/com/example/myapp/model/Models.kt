@@ -4,10 +4,21 @@ import com.google.gson.annotations.SerializedName
 
 enum class Rol(val etiqueta: String) {
     TRABAJADOR("Trabajador"),
-    ADMINISTRADOR("Administrador")
+    ADMINISTRADOR("Administrador");
+
+    val esAdministrador: Boolean
+        get() = this != TRABAJADOR
 }
 
-data class Usuario(val id: Long, val run: String, val nombre: String, val cargo: String, val rol: Rol) {
+data class Usuario(
+    val id: Long,
+    // En Xano las columnas se llaman "rut" porque Xano no permite guardar en un campo llamado "run"
+    @SerializedName(value = "rut", alternate = ["run"])
+    val run: String,
+    val nombre: String,
+    val cargo: String,
+    val rol: Rol
+) {
     val iniciales: String
         get() = nombre.split(" ").filter { it.isNotBlank() }.take(2).joinToString("") { it.first().uppercase() }
     val primerNombre: String

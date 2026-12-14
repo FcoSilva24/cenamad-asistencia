@@ -6,7 +6,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.myapp.model.Rol
 import com.example.myapp.model.Usuario
 import com.example.myapp.model.Validators
 import com.example.myapp.repository.AsistenciaRepository
@@ -16,8 +15,6 @@ class LoginViewModel(app: Application) : AndroidViewModel(app) {
 
     private val repositorio = AsistenciaRepository(app)
 
-    var rol by mutableStateOf(Rol.TRABAJADOR)
-        private set
     var run by mutableStateOf("")
         private set
     var password by mutableStateOf("")
@@ -41,11 +38,6 @@ class LoginViewModel(app: Application) : AndroidViewModel(app) {
         get() = run.isNotEmpty() && Validators.validarRun(run) == null
     val passwordValida: Boolean
         get() = password.isNotEmpty() && Validators.validarPassword(password) == null
-
-    fun cambiarRol(nuevoRol: Rol) {
-        rol = nuevoRol
-        errorGeneral = null
-    }
 
     fun escribirRun(texto: String) {
         run = texto.filter { it.isDigit() || it == 'k' || it == 'K' || it == '-' }.uppercase().take(10)
@@ -73,13 +65,10 @@ class LoginViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             repositorio.autenticar(run, password)
                 .onSuccess { usuario ->
-                    if (usuario.rol != rol) {
-                        errorGeneral = "Esta cuenta no tiene acceso como ${rol.etiqueta}"
-                    } else {
-                        repositorio.guardarUltimoUsuario(usuario.id)
-                        limpiarFormulario()
-                        onExito(usuario)
-                    }
+                    // El rol (trabajador o administrador) viene de Xano según el RUN
+                    repositorio.guardarUltimoUsuario(usuario.id)
+                    limpiarFormulario()
+                    onExito(usuario)
                 }
                 .onFailure { error -> errorGeneral = error.message }
             cargando = false

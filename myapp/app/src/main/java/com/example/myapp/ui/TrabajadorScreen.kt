@@ -86,6 +86,7 @@ fun TrabajadorScreen(usuario: Usuario, onCerrarSesion: () -> Unit, vm: Trabajado
 
     MarcoPrincipal(
         iniciales = usuario.iniciales,
+        rol = usuario.rol.etiqueta,
         pestanas = listOf(
             ItemNavegacion("Inicio", Icons.Outlined.Home),
             ItemNavegacion("Historial", Icons.Outlined.History)

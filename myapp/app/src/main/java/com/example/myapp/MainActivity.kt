@@ -7,7 +7,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.myapp.model.Rol
 import com.example.myapp.ui.AdminScreen
 import com.example.myapp.ui.LoginScreen
 import com.example.myapp.ui.TrabajadorScreen
@@ -26,7 +25,7 @@ class MainActivity : ComponentActivity() {
                 Crossfade(targetState = sesion.usuario, animationSpec = tween(300), label = "navegacion") { usuario ->
                     when {
                         usuario == null -> LoginScreen(onLoginExitoso = sesion::iniciar)
-                        usuario.rol == Rol.ADMINISTRADOR -> AdminScreen(usuario, onCerrarSesion = sesion::cerrar)
+                        usuario.rol.esAdministrador -> AdminScreen(usuario, onCerrarSesion = sesion::cerrar)
                         else -> TrabajadorScreen(usuario, onCerrarSesion = sesion::cerrar)
                     }
                 }
