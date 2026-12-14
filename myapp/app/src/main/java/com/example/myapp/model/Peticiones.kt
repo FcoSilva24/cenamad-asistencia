@@ -1,8 +1,19 @@
 package com.example.myapp.model
 
+import com.google.gson.annotations.SerializedName
+
 // Cuerpos JSON que la app envía a Xano y formato de los errores que recibe
 
 data class LoginPeticion(val run: String, val password: String)
+
+data class RegistroPeticion(val run: String, val password: String)
+
+data class RutAutorizadoPeticion(
+    @SerializedName("rut") val run: String,
+    val nombre: String,
+    val cargo: String,
+    val rol: Rol
+)
 
 /**
  * Datos de una asistencia para crearla (POST) o actualizarla (PATCH).

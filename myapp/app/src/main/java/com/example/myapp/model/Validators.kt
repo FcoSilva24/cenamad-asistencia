@@ -35,6 +35,23 @@ object Validators {
         return null
     }
 
+    fun validarConfirmacion(password: String, confirmacion: String): String? {
+        if (confirmacion.isBlank()) return "Repite tu contraseña"
+        if (confirmacion != password) return "Las contraseñas no coinciden"
+        return null
+    }
+
+    fun validarNombre(nombre: String): String? {
+        if (nombre.isBlank()) return "Ingresa el nombre completo"
+        if (nombre.trim().length < 3) return "Nombre demasiado corto"
+        return null
+    }
+
+    fun validarCargo(cargo: String): String? {
+        if (cargo.isBlank()) return "Ingresa el cargo"
+        return null
+    }
+
     fun validarFecha(fecha: String): String? {
         if (fecha.isBlank()) return "Ingresa la fecha"
         if (!Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}").matches(fecha)) return "Formato AAAA-MM-DD"

@@ -4,7 +4,8 @@ import com.google.gson.annotations.SerializedName
 
 enum class Rol(val etiqueta: String) {
     TRABAJADOR("Trabajador"),
-    ADMINISTRADOR("Administrador");
+    ADMINISTRADOR("Administrador"),
+    JEFATURA("Jefatura");
 
     val esAdministrador: Boolean
         get() = this != TRABAJADOR
@@ -25,9 +26,18 @@ data class Usuario(
         get() = nombre.substringBefore(" ")
 }
 
+/** RUT habilitado por Jefatura: solo estas personas pueden crear su cuenta. */
+data class RutAutorizado(
+    val id: Long,
+    @SerializedName(value = "rut", alternate = ["run"])
+    val run: String,
+    val nombre: String,
+    val cargo: String,
+    val rol: Rol
+)
+
 data class Asistencia(
     val id: Long,
-    // En Xano la columna se llama "rut" porque Xano no permite guardar en un campo llamado "run"
     @SerializedName(value = "rut", alternate = ["run"])
     val run: String,
     val nombre: String,

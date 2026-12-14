@@ -62,4 +62,19 @@ class ValidatorsTest {
     fun fechaFuturaEsRechazada() {
         assertEquals("No puede ser una fecha futura", Validators.validarFecha("2999-01-01"))
     }
+
+    @Test
+    fun confirmacionDistintaEsRechazada() {
+        assertEquals("Las contraseñas no coinciden", Validators.validarConfirmacion("maderas123", "maderas124"))
+    }
+
+    @Test
+    fun confirmacionIgualEsValida() {
+        assertNull(Validators.validarConfirmacion("maderas123", "maderas123"))
+    }
+
+    @Test
+    fun nombreMuyCortoEsRechazado() {
+        assertNotNull(Validators.validarNombre("Al"))
+    }
 }
