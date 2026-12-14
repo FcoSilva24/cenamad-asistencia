@@ -5,6 +5,7 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -28,7 +29,6 @@ import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Place
-import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
@@ -48,11 +48,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.myapp.R
 import com.example.myapp.model.Asistencia
 import com.example.myapp.model.Fechas
 import com.example.myapp.ui.theme.BordeCampo
@@ -114,7 +117,10 @@ fun BarraSuperior(iniciales: String, rol: String, onCerrarSesion: () -> Unit) {
             .padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Outlined.Public, null, tint = Color.White, modifier = Modifier.size(22.dp))
+        Image(
+            painterResource(R.drawable.simbolo_cenamad), contentDescription = null,
+            modifier = Modifier.height(28.dp)
+        )
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text("CENAMAD", color = Color.White, fontSize = 15.sp, letterSpacing = 2.sp)
@@ -151,25 +157,15 @@ fun BarraNavegacion(pestanas: List<ItemNavegacion>, seleccionada: Int, onSelecci
     }
 }
 
-/** Logo y nombre oficial del centro; se muestra en el login y en el registro. */
+/** Logo oficial del centro; se muestra en el login y en el registro. */
 @Composable
 fun EncabezadoCenamad() {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            Modifier.size(38.dp).background(AzulCenamad, CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(Icons.Outlined.Public, null, tint = Color.White, modifier = Modifier.size(20.dp))
-        }
-        Spacer(Modifier.width(12.dp))
-        Column {
-            Text("CENAMAD", fontSize = 17.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 2.sp, color = AzulCenamad)
-            Text(
-                "CENTRO NACIONAL PARA LA INDUSTRIA DE LA MADERA",
-                fontSize = 7.sp, letterSpacing = .5.sp, color = GrisCenamad
-            )
-        }
-    }
+    Image(
+        painterResource(R.drawable.logo_cenamad),
+        contentDescription = "CENAMAD, Centro Nacional para la Industria de la Madera",
+        modifier = Modifier.fillMaxWidth(0.8f),
+        contentScale = ContentScale.FillWidth
+    )
 }
 
 /** Franja que avisa que los datos vienen de la copia local (Room) porque no hay internet. */

@@ -181,6 +181,7 @@ La llave `.jks` y `keystore.properties` están en `.gitignore`: **no se suben al
 | 2.3 | Historial sin conexión con Room |
 | 3.0 | Registro de cuenta con RUT autorizado y rol Jefatura que administra la lista |
 | 3.1 | Colores y nombre oficiales del logo de CENAMAD |
+| 3.2 | Logo oficial de CENAMAD en el login, el registro, la barra superior y el ícono de la app |
 
 ## Integrantes
 
