@@ -4,22 +4,41 @@ import android.content.Context
 import com.example.myapp.model.Asistencia
 import com.example.myapp.model.AsistenciaPeticion
 import com.example.myapp.model.Fechas
+import com.example.myapp.model.Historial
 import com.example.myapp.model.Ubicacion
 import com.example.myapp.model.Usuario
+import com.example.myapp.model.aLocal
+import com.example.myapp.model.aModelo
 
-/** Única puerta de entrada a las asistencias: los ViewModel le piden datos y no saben de dónde vienen. */
+/**
+ * Única puerta de entrada a las asistencias: los ViewModel le piden datos y no saben si vienen
+ * de Xano (Retrofit) o de la copia guardada en el teléfono (Room).
+ */
 class AsistenciaRepository(context: Context) {
 
     private val api: ApiService = ApiCliente.servicio
+    private val dao: AsistenciaDao = BaseDatosLocal.obtener(context).asistenciaDao()
 
-    /** Historial de una persona, o de todo el equipo si no se indica RUN; del más reciente al más antiguo. */
-    suspend fun historial(run: String? = null): Result<List<Asistencia>> =
-        llamarApi {
+    /**
+     * Historial de una persona, o de todo el equipo si no se indica RUN; del más reciente al más antiguo.
+     * Si Xano responde se actualiza la copia local; si no hay conexión se devuelve la copia guardada.
+     */
+    suspend fun historial(run: String? = null): Result<Historial> {
+        val remoto = llamarApi {
             api.asistencias()
                 .filter { run == null || it.run == run }
                 .map { normalizar(it) }
                 .sortedWith(compareByDescending<Asistencia> { it.fecha }.thenByDescending { it.entrada })
         }
+        remoto.onSuccess { registros ->
+            guardarCopia(run, registros)
+            return Result.success(Historial(registros, desdeCopiaLocal = false))
+        }
+
+        val copia = leerCopia(run)
+        if (copia.isNotEmpty()) return Result.success(Historial(copia, desdeCopiaLocal = true))
+        return Result.failure(remoto.exceptionOrNull() ?: Exception("No se pudo cargar el historial"))
+    }
 
     suspend fun registrarEntrada(usuario: Usuario, ubicacion: Ubicacion?): Result<Asistencia> =
         llamarApi {
@@ -28,13 +47,13 @@ class AsistenciaRepository(context: Context) {
                 salida = SIN_SALIDA, latitud = ubicacion?.latitud ?: SIN_UBICACION,
                 longitud = ubicacion?.longitud ?: SIN_UBICACION, manual = false
             )
-            normalizar(api.crearAsistencia(peticion))
+            normalizar(api.crearAsistencia(peticion)).also { dao.guardar(listOf(it.aLocal())) }
         }
 
     suspend fun registrarSalida(registro: Asistencia): Result<Asistencia> =
         llamarApi {
             val peticion = peticionDesde(registro).copy(salida = Fechas.horaActual())
-            normalizar(api.actualizarAsistencia(registro.id, peticion))
+            normalizar(api.actualizarAsistencia(registro.id, peticion)).also { dao.guardar(listOf(it.aLocal())) }
         }
 
     /** Si la persona ya tiene registro ese día se corrige (PATCH); si no, se crea (POST). */
@@ -54,6 +73,16 @@ class AsistenciaRepository(context: Context) {
 
     suspend fun eliminar(idAsistencia: Long): Result<Unit> =
         llamarApi { api.eliminarAsistencia(idAsistencia) }
+
+    private suspend fun guardarCopia(run: String?, registros: List<Asistencia>) {
+        val locales = registros.map { it.aLocal() }
+        if (run == null) dao.reemplazarTodas(locales) else dao.reemplazarDelTrabajador(run, locales)
+    }
+
+    private suspend fun leerCopia(run: String?): List<Asistencia> {
+        val locales = if (run == null) dao.todas() else dao.delTrabajador(run)
+        return locales.map { it.aModelo() }
+    }
 
     private fun peticionDesde(registro: Asistencia) = AsistenciaPeticion(
         run = registro.run, nombre = registro.nombre, fecha = registro.fecha, entrada = registro.entrada,
