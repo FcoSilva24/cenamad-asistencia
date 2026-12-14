@@ -38,6 +38,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,13 +53,14 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myapp.model.Usuario
 import com.example.myapp.ui.theme.FondoPantalla
+import com.example.myapp.ui.theme.MaderaCenamad
 import com.example.myapp.ui.theme.TextoPrincipal
 import com.example.myapp.ui.theme.TextoSecundario
 import com.example.myapp.ui.theme.VerdeCenamad
 import com.example.myapp.viewmodel.LoginViewModel
 
 @Composable
-fun LoginScreen(onLoginExitoso: (Usuario) -> Unit, vm: LoginViewModel = viewModel()) {
+fun LoginScreen(onLoginExitoso: (Usuario) -> Unit, onCrearCuenta: () -> Unit, vm: LoginViewModel = viewModel()) {
     val context = LocalContext.current
 
     Column(
@@ -162,7 +164,15 @@ fun LoginScreen(onLoginExitoso: (Usuario) -> Unit, vm: LoginViewModel = viewMode
             Text("Ingresar con huella", color = VerdeCenamad, fontSize = 14.sp)
         }
 
-        Spacer(Modifier.height(32.dp))
+        Spacer(Modifier.height(16.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+            Text("¿Primera vez?", fontSize = 13.sp, color = TextoSecundario)
+            TextButton(onClick = onCrearCuenta) {
+                Text("Crea tu cuenta", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaderaCenamad)
+            }
+        }
+
+        Spacer(Modifier.height(16.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center,

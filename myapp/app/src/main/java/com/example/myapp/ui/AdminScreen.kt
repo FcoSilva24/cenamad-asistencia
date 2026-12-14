@@ -30,6 +30,7 @@ import androidx.compose.material.icons.outlined.EditCalendar
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Insights
+import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.AlertDialog
@@ -60,6 +61,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myapp.model.Asistencia
 import com.example.myapp.model.Fechas
 import com.example.myapp.model.Indicadores
+import com.example.myapp.model.Rol
 import com.example.myapp.model.Usuario
 import com.example.myapp.ui.theme.BordeCampo
 import com.example.myapp.ui.theme.ErrorRojo
@@ -70,6 +72,7 @@ import com.example.myapp.ui.theme.TextoSecundario
 import com.example.myapp.ui.theme.VerdeCenamad
 import com.example.myapp.ui.theme.VerdeSuave
 import com.example.myapp.viewmodel.AdminViewModel
+import com.example.myapp.viewmodel.AutorizadosViewModel
 import com.example.myapp.viewmodel.TrabajadorViewModel
 
 private val ALTO_GRAFICO = 110.dp
@@ -78,7 +81,8 @@ private enum class PestanaAdmin(val etiqueta: String, val icono: ImageVector) {
     PANEL("Panel", Icons.Outlined.Insights),
     JORNADA("Mi jornada", Icons.Outlined.Badge),
     HISTORIAL("Historial", Icons.Outlined.History),
-    REGISTRAR("Registrar", Icons.Outlined.EditCalendar)
+    REGISTRAR("Registrar", Icons.Outlined.EditCalendar),
+    RUTS("RUTs", Icons.Outlined.ManageAccounts)
 }
 
 @Composable
@@ -86,12 +90,15 @@ fun AdminScreen(
     usuario: Usuario,
     onCerrarSesion: () -> Unit,
     vm: AdminViewModel = viewModel(),
-    jornadaVm: TrabajadorViewModel = viewModel()
+    jornadaVm: TrabajadorViewModel = viewModel(),
+    autorizadosVm: AutorizadosViewModel = viewModel()
 ) {
     LaunchedEffect(Unit) { vm.cargar() }
     LaunchedEffect(usuario.run) { jornadaVm.cargar(usuario) }
     var pestanaActual by rememberSaveable { mutableIntStateOf(0) }
-    val pestanas = PestanaAdmin.entries
+
+    // La pestaña de RUTs autorizados solo aparece para Jefatura
+    val pestanas = PestanaAdmin.entries.filter { it != PestanaAdmin.RUTS || usuario.rol == Rol.JEFATURA }
 
     MarcoPrincipal(
         iniciales = usuario.iniciales,
@@ -100,10 +107,11 @@ fun AdminScreen(
         pestanaActual = pestanaActual,
         onCambiarPestana = { pestanaActual = it },
         onCerrarSesion = onCerrarSesion,
-        mensaje = vm.mensaje ?: jornadaVm.mensaje,
+        mensaje = vm.mensaje ?: jornadaVm.mensaje ?: autorizadosVm.mensaje,
         onMensajeVisto = {
             vm.mensajeVisto()
             jornadaVm.mensajeVisto()
+            autorizadosVm.mensajeVisto()
         }
     ) { indice ->
         when (pestanas[indice]) {
@@ -117,6 +125,7 @@ fun AdminScreen(
                 sinConexion = vm.sinConexion, onEliminar = vm::pedirEliminar
             )
             PestanaAdmin.REGISTRAR -> RegistroManual(vm)
+            PestanaAdmin.RUTS -> AutorizadosScreen(usuario, autorizadosVm)
         }
     }
 
