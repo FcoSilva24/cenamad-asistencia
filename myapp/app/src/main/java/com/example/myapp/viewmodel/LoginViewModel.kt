@@ -65,7 +65,7 @@ class LoginViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             repositorio.autenticar(run, password)
                 .onSuccess { usuario ->
-                    // El rol (trabajador o administrador) viene de Xano según el RUN
+                    // El rol (trabajador, administrador o jefatura) viene de Xano según el RUT
                     repositorio.guardarUltimoUsuario(usuario.id)
                     limpiarFormulario()
                     onExito(usuario)

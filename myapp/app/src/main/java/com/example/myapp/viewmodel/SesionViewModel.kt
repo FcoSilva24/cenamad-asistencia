@@ -11,11 +11,24 @@ class SesionViewModel : ViewModel() {
     var usuario by mutableStateOf<Usuario?>(null)
         private set
 
+    /** Sin sesión: true muestra la pantalla de registro, false el login. */
+    var mostrandoRegistro by mutableStateOf(false)
+        private set
+
     fun iniciar(usuarioAutenticado: Usuario) {
         usuario = usuarioAutenticado
+        mostrandoRegistro = false
     }
 
     fun cerrar() {
         usuario = null
+    }
+
+    fun abrirRegistro() {
+        mostrandoRegistro = true
+    }
+
+    fun volverAlLogin() {
+        mostrandoRegistro = false
     }
 }
