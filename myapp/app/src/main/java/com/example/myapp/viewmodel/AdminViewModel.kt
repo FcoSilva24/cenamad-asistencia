@@ -8,18 +8,21 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.myapp.model.Asistencia
 import com.example.myapp.model.Fechas
+import com.example.myapp.model.Indicadores
 import com.example.myapp.model.Usuario
 import com.example.myapp.model.Validators
 import com.example.myapp.repository.AsistenciaRepository
+import com.example.myapp.repository.CuentaRepository
 import kotlinx.coroutines.launch
 
 class AdminViewModel(app: Application) : AndroidViewModel(app) {
 
     private val repositorio = AsistenciaRepository(app)
+    private val cuentas = CuentaRepository(app)
 
     var historial by mutableStateOf<List<Asistencia>>(emptyList())
         private set
-    var trabajadores by mutableStateOf<List<Usuario>>(emptyList())
+    var equipo by mutableStateOf<List<Usuario>>(emptyList())
         private set
     var cargando by mutableStateOf(false)
         private set
@@ -34,8 +37,24 @@ class AdminViewModel(app: Application) : AndroidViewModel(app) {
     val presentes: Int
         get() = historial.count { it.fecha == Fechas.hoy() && it.salida == null }
 
-    val totalTrabajadores: Int
-        get() = trabajadores.size
+    val totalEquipo: Int
+        get() = equipo.size
+
+    // Indicadores de la semana actual (lunes a domingo)
+    private val registrosSemana: List<Asistencia>
+        get() = Indicadores.deLaSemana(historial, Fechas.inicioDeSemana(Fechas.hoy()))
+
+    val asistenciaPorDia: List<Indicadores.DiaSemana>
+        get() = Indicadores.asistenciaPorDia(historial, Fechas.inicioDeSemana(Fechas.hoy()))
+
+    val minutosSemana: Int
+        get() = Indicadores.minutosTrabajados(registrosSemana)
+
+    val atrasosSemana: Int
+        get() = Indicadores.atrasos(registrosSemana)
+
+    val promedioEntradaSemana: String?
+        get() = Indicadores.promedioEntrada(registrosSemana)
 
     // Campos del formulario de registro manual
     var runSeleccionado by mutableStateOf<String?>(null)
@@ -91,20 +110,20 @@ class AdminViewModel(app: Application) : AndroidViewModel(app) {
             repositorio.historial()
                 .onSuccess { historial = it }
                 .onFailure { error -> mensaje = error.message }
-            repositorio.trabajadores()
-                .onSuccess { trabajadores = it }
+            cuentas.equipo()
+                .onSuccess { equipo = it }
             cargando = false
         }
     }
 
     fun guardar() {
         intentoGuardar = true
-        val trabajador = trabajadores.firstOrNull { it.run == runSeleccionado }
-        if (trabajador == null || fechaError != null || entradaError != null || salidaError != null) return
-        val existente = historial.firstOrNull { it.run == trabajador.run && it.fecha == fecha }
+        val persona = equipo.firstOrNull { it.run == runSeleccionado }
+        if (persona == null || fechaError != null || entradaError != null || salidaError != null) return
+        val existente = historial.firstOrNull { it.run == persona.run && it.fecha == fecha }
 
         viewModelScope.launch {
-            repositorio.registrarManual(trabajador, fecha, entrada, salida.ifBlank { null }, existente)
+            repositorio.registrarManual(persona, fecha, entrada, salida.ifBlank { null }, existente)
                 .onSuccess { registro ->
                     mensaje = "Asistencia de ${registro.nombre} registrada"
                     limpiarFormulario()

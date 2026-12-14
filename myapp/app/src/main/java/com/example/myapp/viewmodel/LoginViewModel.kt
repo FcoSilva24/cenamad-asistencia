@@ -8,12 +8,12 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.myapp.model.Usuario
 import com.example.myapp.model.Validators
-import com.example.myapp.repository.AsistenciaRepository
+import com.example.myapp.repository.CuentaRepository
 import kotlinx.coroutines.launch
 
 class LoginViewModel(app: Application) : AndroidViewModel(app) {
 
-    private val repositorio = AsistenciaRepository(app)
+    private val repositorio = CuentaRepository(app)
 
     var run by mutableStateOf("")
         private set

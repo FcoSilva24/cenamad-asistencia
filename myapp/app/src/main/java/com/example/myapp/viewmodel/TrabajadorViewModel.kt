@@ -9,6 +9,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.myapp.model.Asistencia
 import com.example.myapp.model.Fechas
+import com.example.myapp.model.Indicadores
 import com.example.myapp.model.Usuario
 import com.example.myapp.repository.AsistenciaRepository
 import com.example.myapp.repository.RecursosNativos
@@ -16,6 +17,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/** Jornada personal: lo usa el trabajador y también el administrador en su pestaña "Mi jornada". */
 class TrabajadorViewModel(app: Application) : AndroidViewModel(app) {
 
     private val repositorio = AsistenciaRepository(app)
@@ -32,11 +34,7 @@ class TrabajadorViewModel(app: Application) : AndroidViewModel(app) {
         get() = historial.firstOrNull { it.fecha == Fechas.hoy() }
 
     val minutosTrabajadosSemana: Int
-        get() = registrosDeLaSemana().sumOf { registro ->
-            val entrada = Fechas.minutosDesdeMedianoche(registro.entrada)
-            val salida = Fechas.minutosDesdeMedianoche(registro.salida)
-            if (entrada != null && salida != null && salida > entrada) salida - entrada else 0
-        }
+        get() = Indicadores.minutosTrabajados(registrosDeLaSemana())
 
     val diasTrabajadosSemana: Int
         get() = registrosDeLaSemana().size
@@ -48,10 +46,8 @@ class TrabajadorViewModel(app: Application) : AndroidViewModel(app) {
             return minOf(100, diasTrabajadosSemana * 100 / diasEsperados)
         }
 
-    private fun registrosDeLaSemana(): List<Asistencia> {
-        val lunes = Fechas.inicioDeSemana(Fechas.hoy())
-        return historial.filter { it.fecha >= lunes }
-    }
+    private fun registrosDeLaSemana(): List<Asistencia> =
+        Indicadores.deLaSemana(historial, Fechas.inicioDeSemana(Fechas.hoy()))
 
     fun cargar(nuevoUsuario: Usuario) {
         if (usuario?.run != nuevoUsuario.run) historial = emptyList()
@@ -78,23 +74,23 @@ class TrabajadorViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Marca la entrada si hoy no hay registro, o la salida si la jornada sigue abierta. */
     fun marcar(foto: Bitmap) {
-        val trabajador = usuario ?: return
+        val persona = usuario ?: return
         if (registrando) return
         registrando = true
 
         viewModelScope.launch {
             // Se lee el historial de nuevo para decidir con datos frescos y no duplicar la entrada del día
-            repositorio.historial(trabajador.run)
+            repositorio.historial(persona.run)
                 .onSuccess { historialActual ->
                     historial = historialActual
-                    guardarFotoYRegistrar(trabajador, foto)
+                    guardarFotoYRegistrar(persona, foto)
                 }
                 .onFailure { error -> mensaje = error.message }
             registrando = false
         }
     }
 
-    private suspend fun guardarFotoYRegistrar(trabajador: Usuario, foto: Bitmap) {
+    private suspend fun guardarFotoYRegistrar(persona: Usuario, foto: Bitmap) {
         val contexto = getApplication<Application>()
         val registroDeHoy = asistenciaDeHoy
         if (registroDeHoy?.salida != null) {
@@ -104,13 +100,13 @@ class TrabajadorViewModel(app: Application) : AndroidViewModel(app) {
         val tipoDeMarca = if (registroDeHoy == null) "entrada" else "salida"
 
         withContext(Dispatchers.IO) {
-            RecursosNativos.guardarFoto(contexto, foto, "${trabajador.run}_${Fechas.hoy()}_$tipoDeMarca")
+            RecursosNativos.guardarFoto(contexto, foto, "${persona.run}_${Fechas.hoy()}_$tipoDeMarca")
         }
 
         if (registroDeHoy == null) {
             val ubicacion = RecursosNativos.ubicacionActual(contexto)
             val avisoUbicacion = if (ubicacion == null) " (sin ubicación)" else ""
-            repositorio.registrarEntrada(trabajador, ubicacion)
+            repositorio.registrarEntrada(persona, ubicacion)
                 .onSuccess { nuevo ->
                     historial = listOf(nuevo) + historial
                     mensaje = "Entrada registrada a las ${nuevo.entrada}$avisoUbicacion"
