@@ -39,4 +39,7 @@ data class Asistencia(
     val manual: Boolean
 )
 
+/** Historial leído por el repositorio; desdeCopiaLocal = true si no hubo internet y viene de Room. */
+data class Historial(val registros: List<Asistencia>, val desdeCopiaLocal: Boolean)
+
 data class Ubicacion(val latitud: Double, val longitud: Double)
