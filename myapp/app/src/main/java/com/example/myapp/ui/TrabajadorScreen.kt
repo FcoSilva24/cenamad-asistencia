@@ -93,7 +93,7 @@ fun TrabajadorScreen(usuario: Usuario, onCerrarSesion: () -> Unit, vm: Trabajado
         } else {
             HistorialScreen(
                 titulo = "Mi historial", subtitulo = "REGISTROS", registros = vm.historial,
-                mostrarNombre = false, conBuscador = false
+                mostrarNombre = false, conBuscador = false, sinConexion = vm.sinConexion
             )
         }
     }
@@ -129,6 +129,10 @@ private fun Inicio(usuario: Usuario, vm: TrabajadorViewModel, onRegistrar: () ->
         Text("Hola, ${usuario.primerNombre}", fontSize = 26.sp, color = TextoPrincipal)
         Text("Que tengas una excelente jornada", fontSize = 12.sp, color = TextoSecundario)
         Spacer(Modifier.height(18.dp))
+        if (vm.sinConexion) {
+            AvisoSinConexion()
+            Spacer(Modifier.height(12.dp))
+        }
 
         TarjetaJornada(vm.asistenciaDeHoy, vm.registrando, onRegistrar)
 

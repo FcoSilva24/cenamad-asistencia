@@ -6,6 +6,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Forest
+import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Place
 import androidx.compose.material3.Icon
@@ -58,6 +60,7 @@ import com.example.myapp.ui.theme.ErrorRojo
 import com.example.myapp.ui.theme.FondoCampo
 import com.example.myapp.ui.theme.FondoPantalla
 import com.example.myapp.ui.theme.MaderaCenamad
+import com.example.myapp.ui.theme.MaderaSuave
 import com.example.myapp.ui.theme.OkVerde
 import com.example.myapp.ui.theme.TextoPrincipal
 import com.example.myapp.ui.theme.TextoSecundario
@@ -166,6 +169,20 @@ fun EncabezadoCenamad() {
                 fontSize = 7.sp, letterSpacing = .5.sp, color = MaderaCenamad
             )
         }
+    }
+}
+
+/** Franja que avisa que los datos vienen de la copia local (Room) porque no hay internet. */
+@Composable
+fun AvisoSinConexion() {
+    Row(
+        Modifier.fillMaxWidth().background(MaderaSuave, RoundedCornerShape(10.dp))
+            .border(1.dp, MaderaCenamad.copy(alpha = .3f), RoundedCornerShape(10.dp)).padding(10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(Icons.Outlined.CloudOff, null, tint = MaderaCenamad, modifier = Modifier.size(16.dp))
+        Spacer(Modifier.width(8.dp))
+        Text("Sin conexión: mostrando los datos guardados en el teléfono", fontSize = 11.sp, color = MaderaCenamad)
     }
 }
 

@@ -114,7 +114,7 @@ fun AdminScreen(
             PestanaAdmin.HISTORIAL -> HistorialScreen(
                 titulo = "Historial del equipo", subtitulo = "TODOS LOS REGISTROS",
                 registros = vm.historial, mostrarNombre = true, conBuscador = true,
-                onEliminar = vm::pedirEliminar
+                sinConexion = vm.sinConexion, onEliminar = vm::pedirEliminar
             )
             PestanaAdmin.REGISTRAR -> RegistroManual(vm)
         }
@@ -162,6 +162,10 @@ private fun PanelControl(usuario: Usuario, vm: AdminViewModel) {
             }
         }
         Spacer(Modifier.height(18.dp))
+        if (vm.sinConexion) {
+            AvisoSinConexion()
+            Spacer(Modifier.height(12.dp))
+        }
 
         Column(Modifier.fillMaxWidth().background(VerdeCenamad, RoundedCornerShape(20.dp)).padding(18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

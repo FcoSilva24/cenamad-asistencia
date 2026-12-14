@@ -37,6 +37,7 @@ fun HistorialScreen(
     registros: List<Asistencia>,
     mostrarNombre: Boolean,
     conBuscador: Boolean,
+    sinConexion: Boolean = false,
     onEliminar: ((Asistencia) -> Unit)? = null
 ) {
     var busqueda by rememberSaveable { mutableStateOf("") }
@@ -51,6 +52,10 @@ fun HistorialScreen(
         Spacer(Modifier.height(20.dp))
         Sobretitulo(subtitulo)
         Text(titulo, fontSize = 24.sp, color = TextoPrincipal)
+        if (sinConexion) {
+            Spacer(Modifier.height(8.dp))
+            AvisoSinConexion()
+        }
 
         if (conBuscador) {
             Spacer(Modifier.height(12.dp))

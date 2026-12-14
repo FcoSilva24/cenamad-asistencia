@@ -26,6 +26,8 @@ class AdminViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var cargando by mutableStateOf(false)
         private set
+    var sinConexion by mutableStateOf(false)
+        private set
     var mensaje by mutableStateOf<String?>(null)
         private set
 
@@ -108,7 +110,10 @@ class AdminViewModel(app: Application) : AndroidViewModel(app) {
         cargando = true
         viewModelScope.launch {
             repositorio.historial()
-                .onSuccess { historial = it }
+                .onSuccess { resultado ->
+                    historial = resultado.registros
+                    sinConexion = resultado.desdeCopiaLocal
+                }
                 .onFailure { error -> mensaje = error.message }
             cuentas.equipo()
                 .onSuccess { equipo = it }

@@ -29,6 +29,8 @@ class TrabajadorViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var registrando by mutableStateOf(false)
         private set
+    var sinConexion by mutableStateOf(false)
+        private set
 
     val asistenciaDeHoy: Asistencia?
         get() = historial.firstOrNull { it.fecha == Fechas.hoy() }
@@ -67,7 +69,10 @@ class TrabajadorViewModel(app: Application) : AndroidViewModel(app) {
         val run = usuario?.run ?: return
         viewModelScope.launch {
             repositorio.historial(run)
-                .onSuccess { historial = it }
+                .onSuccess { resultado ->
+                    historial = resultado.registros
+                    sinConexion = resultado.desdeCopiaLocal
+                }
                 .onFailure { error -> mensaje = error.message }
         }
     }
@@ -81,9 +86,14 @@ class TrabajadorViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             // Se lee el historial de nuevo para decidir con datos frescos y no duplicar la entrada del día
             repositorio.historial(persona.run)
-                .onSuccess { historialActual ->
-                    historial = historialActual
-                    guardarFotoYRegistrar(persona, foto)
+                .onSuccess { resultado ->
+                    historial = resultado.registros
+                    sinConexion = resultado.desdeCopiaLocal
+                    if (resultado.desdeCopiaLocal) {
+                        mensaje = "Sin conexión: la marca necesita internet"
+                    } else {
+                        guardarFotoYRegistrar(persona, foto)
+                    }
                 }
                 .onFailure { error -> mensaje = error.message }
             registrando = false
