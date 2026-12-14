@@ -3,6 +3,7 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 // Datos de la firma release. El archivo keystore.properties NO se sube a Git (ver README).
@@ -23,8 +24,8 @@ android {
         applicationId = "com.example.myapp"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.1"
+        versionCode = 5
+        versionName = "2.3"
 
         // Base URL del grupo de API en Xano (Xano → API → grupo → Base URL). Debe terminar en "/".
         buildConfigField("String", "API_URL", "\"https://x8ki-letl-twmt.n7.xano.io/api:cenamad/\"")
@@ -73,5 +74,9 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
+    // Room: base de datos local (SQLite). KSP genera el código de los @Dao y @Database
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
     testImplementation(libs.junit)
 }
