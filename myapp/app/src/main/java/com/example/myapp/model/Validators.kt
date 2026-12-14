@@ -59,7 +59,7 @@ object Validators {
     }
 
     fun validarTrabajador(run: String?): String? {
-        if (run == null) return "Selecciona un trabajador"
+        if (run == null) return "Selecciona una persona"
         return null
     }
 }

@@ -53,6 +53,12 @@ object Fechas {
         return formateador(FORMATO_FECHA).format(lunes.time)
     }
 
+    fun sumarDias(fecha: String, dias: Int): String {
+        val resultado = calendario(fecha)
+        resultado.add(Calendar.DAY_OF_MONTH, dias)
+        return formateador(FORMATO_FECHA).format(resultado.time)
+    }
+
     fun esFutura(fecha: String): Boolean = fecha > hoy()
 
     /** Convierte "HH:mm" en minutos desde la medianoche; null si el texto no es una hora. */
