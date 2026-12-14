@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Forest
+import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Place
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -56,6 +57,7 @@ import com.example.myapp.ui.theme.BordeCampo
 import com.example.myapp.ui.theme.ErrorRojo
 import com.example.myapp.ui.theme.FondoCampo
 import com.example.myapp.ui.theme.FondoPantalla
+import com.example.myapp.ui.theme.MaderaCenamad
 import com.example.myapp.ui.theme.OkVerde
 import com.example.myapp.ui.theme.TextoPrincipal
 import com.example.myapp.ui.theme.TextoSecundario
@@ -69,6 +71,7 @@ data class ItemNavegacion(val etiqueta: String, val icono: ImageVector)
 @Composable
 fun MarcoPrincipal(
     iniciales: String,
+    rol: String,
     pestanas: List<ItemNavegacion>,
     pestanaActual: Int,
     onCambiarPestana: (Int) -> Unit,
@@ -88,7 +91,7 @@ fun MarcoPrincipal(
 
     Scaffold(
         containerColor = FondoPantalla,
-        topBar = { BarraSuperior(iniciales, onCerrarSesion) },
+        topBar = { BarraSuperior(iniciales, rol, onCerrarSesion) },
         bottomBar = { BarraNavegacion(pestanas, pestanaActual, onCambiarPestana) },
         snackbarHost = { SnackbarHost(avisos) }
     ) { espacioInterno ->
@@ -99,7 +102,7 @@ fun MarcoPrincipal(
 }
 
 @Composable
-fun BarraSuperior(iniciales: String, onCerrarSesion: () -> Unit) {
+fun BarraSuperior(iniciales: String, rol: String, onCerrarSesion: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -110,7 +113,10 @@ fun BarraSuperior(iniciales: String, onCerrarSesion: () -> Unit) {
     ) {
         Icon(Icons.Outlined.Forest, null, tint = Color.White, modifier = Modifier.size(22.dp))
         Spacer(Modifier.width(10.dp))
-        Text("CENAMAD", color = Color.White, fontSize = 15.sp, letterSpacing = 2.sp, modifier = Modifier.weight(1f))
+        Column(Modifier.weight(1f)) {
+            Text("CENAMAD", color = Color.White, fontSize = 15.sp, letterSpacing = 2.sp)
+            Text(rol.uppercase(), color = Color.White.copy(alpha = .7f), fontSize = 9.sp, letterSpacing = 1.sp)
+        }
 
         Box(Modifier.size(32.dp).background(Color.White, CircleShape), contentAlignment = Alignment.Center) {
             Text(iniciales, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = VerdeCenamad)
@@ -140,6 +146,42 @@ fun BarraNavegacion(pestanas: List<ItemNavegacion>, seleccionada: Int, onSelecci
             )
         }
     }
+}
+
+/** Logo y nombre oficial del centro; se muestra en el login y en el registro. */
+@Composable
+fun EncabezadoCenamad() {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier.size(38.dp).background(VerdeCenamad, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(Icons.Outlined.Forest, null, tint = Color.White, modifier = Modifier.size(20.dp))
+        }
+        Spacer(Modifier.width(12.dp))
+        Column {
+            Text("CENAMAD", fontSize = 17.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 2.sp, color = VerdeCenamad)
+            Text(
+                "CENTRO NACIONAL DE EXCELENCIA PARA LA INDUSTRIA DE LA MADERA",
+                fontSize = 7.sp, letterSpacing = .5.sp, color = MaderaCenamad
+            )
+        }
+    }
+}
+
+@Composable
+fun MensajeError(texto: String) {
+    Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Outlined.ErrorOutline, null, tint = ErrorRojo, modifier = Modifier.size(16.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(texto, color = ErrorRojo, fontSize = 12.sp)
+    }
+}
+
+@Composable
+fun EtiquetaCampo(texto: String) {
+    Text(texto, fontSize = 11.sp, fontWeight = FontWeight.Medium, color = TextoPrincipal)
+    Spacer(Modifier.height(8.dp))
 }
 
 @Composable

@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 
 private val ColoresClaros = lightColorScheme(
     primary = VerdeCenamad,
+    secondary = MaderaCenamad,
     background = FondoPantalla,
     surface = FondoCampo,
     onBackground = TextoPrincipal,
