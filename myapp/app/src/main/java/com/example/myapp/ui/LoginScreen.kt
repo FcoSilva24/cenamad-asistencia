@@ -53,10 +53,9 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myapp.model.Usuario
 import com.example.myapp.ui.theme.FondoPantalla
-import com.example.myapp.ui.theme.MaderaCenamad
 import com.example.myapp.ui.theme.TextoPrincipal
 import com.example.myapp.ui.theme.TextoSecundario
-import com.example.myapp.ui.theme.VerdeCenamad
+import com.example.myapp.ui.theme.AzulCenamad
 import com.example.myapp.viewmodel.LoginViewModel
 
 @Composable
@@ -134,7 +133,7 @@ fun LoginScreen(onLoginExitoso: (Usuario) -> Unit, onCrearCuenta: () -> Unit, vm
             enabled = !vm.cargando,
             modifier = Modifier.fillMaxWidth().height(52.dp),
             shape = RoundedCornerShape(10.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = VerdeCenamad)
+            colors = ButtonDefaults.buttonColors(containerColor = AzulCenamad)
         ) {
             if (vm.cargando) {
                 CircularProgressIndicator(Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp)
@@ -157,18 +156,18 @@ fun LoginScreen(onLoginExitoso: (Usuario) -> Unit, onCrearCuenta: () -> Unit, vm
             enabled = !vm.cargando,
             modifier = Modifier.fillMaxWidth().height(52.dp),
             shape = RoundedCornerShape(10.dp),
-            border = BorderStroke(1.dp, VerdeCenamad)
+            border = BorderStroke(1.dp, AzulCenamad)
         ) {
-            Icon(Icons.Outlined.Fingerprint, null, tint = VerdeCenamad, modifier = Modifier.size(20.dp))
+            Icon(Icons.Outlined.Fingerprint, null, tint = AzulCenamad, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Ingresar con huella", color = VerdeCenamad, fontSize = 14.sp)
+            Text("Ingresar con huella", color = AzulCenamad, fontSize = 14.sp)
         }
 
         Spacer(Modifier.height(16.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
             Text("¿Primera vez?", fontSize = 13.sp, color = TextoSecundario)
             TextButton(onClick = onCrearCuenta) {
-                Text("Crea tu cuenta", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaderaCenamad)
+                Text("Crea tu cuenta", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = AzulCenamad)
             }
         }
 

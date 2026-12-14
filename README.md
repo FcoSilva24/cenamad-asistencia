@@ -1,6 +1,6 @@
 # CENAMAD · Registro de asistencia
 
-Aplicación Android para que el personal del **Centro Nacional de Excelencia para la Industria de la Madera (CENAMAD)** marque su entrada y salida con **foto y ubicación**, y para que los administradores revisen la asistencia del equipo con indicadores semanales, corrijan registros y eliminen los erróneos. Los datos se guardan en una **API REST creada en Xano** (backend en la nube con base de datos PostgreSQL).
+Aplicación Android para que el personal del **Centro Nacional para la Industria de la Madera (CENAMAD)** marque su entrada y salida con **foto y ubicación**, y para que los administradores revisen la asistencia del equipo con indicadores semanales, corrijan registros y eliminen los erróneos. Los datos se guardan en una **API REST creada en Xano** (backend en la nube con base de datos PostgreSQL).
 
 ## Contenido del repositorio
 
@@ -180,6 +180,7 @@ La llave `.jks` y `keystore.properties` están en `.gitignore`: **no se suben al
 | 2.2 | El administrador marca su propia jornada; panel con indicadores semanales |
 | 2.3 | Historial sin conexión con Room |
 | 3.0 | Registro de cuenta con RUT autorizado y rol Jefatura que administra la lista |
+| 3.1 | Colores y nombre oficiales del logo de CENAMAD |
 
 ## Integrantes
 

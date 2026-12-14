@@ -49,11 +49,11 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myapp.model.Usuario
 import com.example.myapp.ui.theme.FondoPantalla
-import com.example.myapp.ui.theme.MaderaCenamad
-import com.example.myapp.ui.theme.MaderaSuave
+import com.example.myapp.ui.theme.GrisCenamad
+import com.example.myapp.ui.theme.GrisSuave
 import com.example.myapp.ui.theme.TextoPrincipal
 import com.example.myapp.ui.theme.TextoSecundario
-import com.example.myapp.ui.theme.VerdeCenamad
+import com.example.myapp.ui.theme.AzulCenamad
 import com.example.myapp.viewmodel.RegistroViewModel
 
 /** Creación de cuenta: solo funciona si Jefatura habilitó el RUT en la lista de autorizados. */
@@ -82,9 +82,9 @@ fun RegistroScreen(onRegistrado: (Usuario) -> Unit, onVolver: () -> Unit, vm: Re
             .padding(horizontal = 28.dp, vertical = 24.dp)
     ) {
         TextButton(onClick = onVolver, modifier = Modifier.padding(bottom = 8.dp)) {
-            Icon(Icons.AutoMirrored.Outlined.ArrowBack, null, tint = VerdeCenamad, modifier = Modifier.size(16.dp))
+            Icon(Icons.AutoMirrored.Outlined.ArrowBack, null, tint = AzulCenamad, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Volver al inicio de sesión", color = VerdeCenamad, fontSize = 13.sp)
+            Text("Volver al inicio de sesión", color = AzulCenamad, fontSize = 13.sp)
         }
         EncabezadoCenamad()
 
@@ -94,14 +94,14 @@ fun RegistroScreen(onRegistrado: (Usuario) -> Unit, onVolver: () -> Unit, vm: Re
         Text("Crea tu cuenta", fontSize = 28.sp, fontWeight = FontWeight.Medium, color = TextoPrincipal)
         Spacer(Modifier.height(12.dp))
         Row(
-            Modifier.fillMaxWidth().background(MaderaSuave, RoundedCornerShape(10.dp)).padding(12.dp),
+            Modifier.fillMaxWidth().background(GrisSuave, RoundedCornerShape(10.dp)).padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Outlined.Info, null, tint = MaderaCenamad, modifier = Modifier.size(18.dp))
+            Icon(Icons.Outlined.Info, null, tint = GrisCenamad, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(10.dp))
             Text(
                 "Solo puedes registrarte si tu RUT está en la lista de personal de CENAMAD. Tu nombre y rol se cargan desde esa lista.",
-                fontSize = 11.sp, color = MaderaCenamad
+                fontSize = 11.sp, color = GrisCenamad
             )
         }
 
@@ -141,7 +141,7 @@ fun RegistroScreen(onRegistrado: (Usuario) -> Unit, onVolver: () -> Unit, vm: Re
             enabled = !vm.cargando,
             modifier = Modifier.fillMaxWidth().height(52.dp),
             shape = RoundedCornerShape(10.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = VerdeCenamad)
+            colors = ButtonDefaults.buttonColors(containerColor = AzulCenamad)
         ) {
             if (vm.cargando) {
                 CircularProgressIndicator(Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp)

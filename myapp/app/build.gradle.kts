@@ -24,8 +24,8 @@ android {
         applicationId = "com.example.myapp"
         minSdk = 24
         targetSdk = 36
-        versionCode = 6
-        versionName = "3.0"
+        versionCode = 7
+        versionName = "3.1"
 
         // Base URL del grupo de API en Xano (Xano → API → grupo → Base URL). Debe terminar en "/".
         buildConfigField("String", "API_URL", "\"https://x8ki-letl-twmt.n7.xano.io/api:cenamad/\"")

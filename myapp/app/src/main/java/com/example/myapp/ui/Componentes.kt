@@ -25,10 +25,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.Forest
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Place
+import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
@@ -59,12 +59,12 @@ import com.example.myapp.ui.theme.BordeCampo
 import com.example.myapp.ui.theme.ErrorRojo
 import com.example.myapp.ui.theme.FondoCampo
 import com.example.myapp.ui.theme.FondoPantalla
-import com.example.myapp.ui.theme.MaderaCenamad
-import com.example.myapp.ui.theme.MaderaSuave
+import com.example.myapp.ui.theme.GrisCenamad
+import com.example.myapp.ui.theme.GrisSuave
 import com.example.myapp.ui.theme.OkVerde
 import com.example.myapp.ui.theme.TextoPrincipal
 import com.example.myapp.ui.theme.TextoSecundario
-import com.example.myapp.ui.theme.VerdeCenamad
+import com.example.myapp.ui.theme.AzulCenamad
 
 // Componentes reutilizados por las pantallas de administrador y trabajador
 
@@ -109,12 +109,12 @@ fun BarraSuperior(iniciales: String, rol: String, onCerrarSesion: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .background(VerdeCenamad)
+            .background(AzulCenamad)
             .statusBarsPadding()
             .padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Outlined.Forest, null, tint = Color.White, modifier = Modifier.size(22.dp))
+        Icon(Icons.Outlined.Public, null, tint = Color.White, modifier = Modifier.size(22.dp))
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text("CENAMAD", color = Color.White, fontSize = 15.sp, letterSpacing = 2.sp)
@@ -122,7 +122,7 @@ fun BarraSuperior(iniciales: String, rol: String, onCerrarSesion: () -> Unit) {
         }
 
         Box(Modifier.size(32.dp).background(Color.White, CircleShape), contentAlignment = Alignment.Center) {
-            Text(iniciales, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = VerdeCenamad)
+            Text(iniciales, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = AzulCenamad)
         }
         IconButton(onClick = onCerrarSesion) {
             Icon(Icons.AutoMirrored.Outlined.Logout, "Cerrar sesión", tint = Color.White)
@@ -141,8 +141,8 @@ fun BarraNavegacion(pestanas: List<ItemNavegacion>, seleccionada: Int, onSelecci
                 label = { Text(pestana.etiqueta, fontSize = 10.sp) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = Color.White,
-                    indicatorColor = VerdeCenamad,
-                    selectedTextColor = VerdeCenamad,
+                    indicatorColor = AzulCenamad,
+                    selectedTextColor = AzulCenamad,
                     unselectedIconColor = TextoSecundario,
                     unselectedTextColor = TextoSecundario
                 )
@@ -156,17 +156,17 @@ fun BarraNavegacion(pestanas: List<ItemNavegacion>, seleccionada: Int, onSelecci
 fun EncabezadoCenamad() {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(38.dp).background(VerdeCenamad, CircleShape),
+            Modifier.size(38.dp).background(AzulCenamad, CircleShape),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Outlined.Forest, null, tint = Color.White, modifier = Modifier.size(20.dp))
+            Icon(Icons.Outlined.Public, null, tint = Color.White, modifier = Modifier.size(20.dp))
         }
         Spacer(Modifier.width(12.dp))
         Column {
-            Text("CENAMAD", fontSize = 17.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 2.sp, color = VerdeCenamad)
+            Text("CENAMAD", fontSize = 17.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 2.sp, color = AzulCenamad)
             Text(
-                "CENTRO NACIONAL DE EXCELENCIA PARA LA INDUSTRIA DE LA MADERA",
-                fontSize = 7.sp, letterSpacing = .5.sp, color = MaderaCenamad
+                "CENTRO NACIONAL PARA LA INDUSTRIA DE LA MADERA",
+                fontSize = 7.sp, letterSpacing = .5.sp, color = GrisCenamad
             )
         }
     }
@@ -176,13 +176,13 @@ fun EncabezadoCenamad() {
 @Composable
 fun AvisoSinConexion() {
     Row(
-        Modifier.fillMaxWidth().background(MaderaSuave, RoundedCornerShape(10.dp))
-            .border(1.dp, MaderaCenamad.copy(alpha = .3f), RoundedCornerShape(10.dp)).padding(10.dp),
+        Modifier.fillMaxWidth().background(GrisSuave, RoundedCornerShape(10.dp))
+            .border(1.dp, GrisCenamad.copy(alpha = .3f), RoundedCornerShape(10.dp)).padding(10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Outlined.CloudOff, null, tint = MaderaCenamad, modifier = Modifier.size(16.dp))
+        Icon(Icons.Outlined.CloudOff, null, tint = GrisCenamad, modifier = Modifier.size(16.dp))
         Spacer(Modifier.width(8.dp))
-        Text("Sin conexión: mostrando los datos guardados en el teléfono", fontSize = 11.sp, color = MaderaCenamad)
+        Text("Sin conexión: mostrando los datos guardados en el teléfono", fontSize = 11.sp, color = GrisCenamad)
     }
 }
 
@@ -258,7 +258,7 @@ fun CampoFormulario(
         keyboardOptions = KeyboardOptions(keyboardType = teclado),
         shape = RoundedCornerShape(10.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = VerdeCenamad,
+            focusedBorderColor = AzulCenamad,
             unfocusedBorderColor = colorBorde,
             errorBorderColor = ErrorRojo,
             focusedContainerColor = FondoCampo,

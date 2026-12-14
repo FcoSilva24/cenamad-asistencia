@@ -60,9 +60,9 @@ import com.example.myapp.ui.theme.FondoCampo
 import com.example.myapp.ui.theme.GrisEstado
 import com.example.myapp.ui.theme.TextoPrincipal
 import com.example.myapp.ui.theme.TextoSecundario
-import com.example.myapp.ui.theme.VerdeCenamad
-import com.example.myapp.ui.theme.VerdeChip
-import com.example.myapp.ui.theme.VerdeSuave
+import com.example.myapp.ui.theme.AzulCenamad
+import com.example.myapp.ui.theme.AzulOscuro
+import com.example.myapp.ui.theme.AzulSuave
 import com.example.myapp.viewmodel.TrabajadorViewModel
 import kotlinx.coroutines.delay
 
@@ -167,7 +167,7 @@ private fun TarjetaJornada(registroDeHoy: Asistencia?, registrando: Boolean, onR
     val (estado, colorEstado) = when {
         registroDeHoy == null -> "SIN REGISTRAR" to GrisEstado
         jornadaCompleta -> "JORNADA COMPLETA" to GrisEstado
-        else -> "JORNADA ACTIVA" to VerdeChip
+        else -> "JORNADA ACTIVA" to AzulOscuro
     }
     val colorChip by animateColorAsState(colorEstado, tween(400), label = "chip")
     val fechaDeHoy = Fechas.hoy()
@@ -179,7 +179,7 @@ private fun TarjetaJornada(registroDeHoy: Asistencia?, registrando: Boolean, onR
     }
 
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(VerdeCenamad).padding(18.dp)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(AzulCenamad).padding(18.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             ChipEstado(estado, colorChip)
@@ -207,11 +207,11 @@ private fun TarjetaJornada(registroDeHoy: Asistencia?, registrando: Boolean, onR
                 .clickable(enabled = !jornadaCompleta && !registrando, onClick = onRegistrar).padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(Modifier.size(38.dp).background(VerdeSuave, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(38.dp).background(AzulSuave, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
                 if (registrando) {
-                    CircularProgressIndicator(Modifier.size(18.dp), color = VerdeCenamad, strokeWidth = 2.dp)
+                    CircularProgressIndicator(Modifier.size(18.dp), color = AzulCenamad, strokeWidth = 2.dp)
                 } else {
-                    Icon(Icons.Outlined.CameraAlt, null, tint = VerdeCenamad, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Outlined.CameraAlt, null, tint = AzulCenamad, modifier = Modifier.size(20.dp))
                 }
             }
             Spacer(Modifier.width(12.dp))
@@ -231,7 +231,7 @@ private fun BloqueHora(etiqueta: String, hora: String?, icono: ImageVector) {
     val registrada = hora != null
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(30.dp).background(if (registrada) VerdeChip else Color.Transparent, CircleShape),
+            Modifier.size(30.dp).background(if (registrada) AzulOscuro else Color.Transparent, CircleShape),
             contentAlignment = Alignment.Center
         ) {
             Icon(icono, null, tint = Color.White.copy(alpha = if (registrada) 1f else .6f), modifier = Modifier.size(16.dp))
@@ -255,7 +255,7 @@ private fun EncabezadoSeccion(sobretitulo: String, titulo: String, textoAccion: 
             Sobretitulo(sobretitulo)
             Text(titulo, fontSize = 20.sp, color = TextoPrincipal)
         }
-        TextButton(onClick = onAccion) { Text(textoAccion, fontSize = 11.sp, color = VerdeCenamad) }
+        TextButton(onClick = onAccion) { Text(textoAccion, fontSize = 11.sp, color = AzulCenamad) }
     }
     Spacer(Modifier.height(6.dp))
 }

@@ -44,12 +44,12 @@ import com.example.myapp.model.Rol
 import com.example.myapp.model.RutAutorizado
 import com.example.myapp.model.Usuario
 import com.example.myapp.ui.theme.ErrorRojo
-import com.example.myapp.ui.theme.MaderaCenamad
-import com.example.myapp.ui.theme.MaderaSuave
+import com.example.myapp.ui.theme.GrisCenamad
+import com.example.myapp.ui.theme.GrisSuave
 import com.example.myapp.ui.theme.TextoPrincipal
 import com.example.myapp.ui.theme.TextoSecundario
-import com.example.myapp.ui.theme.VerdeCenamad
-import com.example.myapp.ui.theme.VerdeSuave
+import com.example.myapp.ui.theme.AzulCenamad
+import com.example.myapp.ui.theme.AzulSuave
 import com.example.myapp.viewmodel.AutorizadosViewModel
 
 /** Jefatura habilita los RUTs del personal y define su rol; solo esas personas pueden registrarse. */
@@ -83,7 +83,7 @@ fun AutorizadosScreen(usuario: Usuario, vm: AutorizadosViewModel) {
                     onClick = { vm.elegirRol(opcion) },
                     label = { Text(opcion.etiqueta, fontSize = 12.sp) },
                     colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = VerdeSuave, selectedLabelColor = VerdeCenamad
+                        selectedContainerColor = AzulSuave, selectedLabelColor = AzulCenamad
                     )
                 )
             }
@@ -93,7 +93,7 @@ fun AutorizadosScreen(usuario: Usuario, vm: AutorizadosViewModel) {
             onClick = vm::guardar,
             modifier = Modifier.fillMaxWidth().height(52.dp),
             shape = RoundedCornerShape(10.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = VerdeCenamad)
+            colors = ButtonDefaults.buttonColors(containerColor = AzulCenamad)
         ) {
             Icon(Icons.Outlined.PersonAdd, null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
@@ -104,7 +104,7 @@ fun AutorizadosScreen(usuario: Usuario, vm: AutorizadosViewModel) {
         Sobretitulo("LISTA")
         Text("${vm.autorizados.size} personas habilitadas", fontSize = 20.sp, color = TextoPrincipal)
         Spacer(Modifier.height(6.dp))
-        if (vm.cargando) LinearProgressIndicator(Modifier.fillMaxWidth(), color = VerdeCenamad)
+        if (vm.cargando) LinearProgressIndicator(Modifier.fillMaxWidth(), color = AzulCenamad)
         vm.autorizados.forEach { autorizado ->
             // Jefatura no puede quitarse a sí misma de la lista
             val onQuitar = if (autorizado.run != usuario.run) ({ vm.pedirQuitar(autorizado) }) else null
@@ -119,7 +119,7 @@ fun AutorizadosScreen(usuario: Usuario, vm: AutorizadosViewModel) {
             title = { Text("¿Quitar a ${autorizado.nombre}?") },
             text = { Text("Su RUT saldrá de la lista y se eliminará su cuenta. Sus registros de asistencia se conservan.") },
             confirmButton = { TextButton(onClick = vm::confirmarQuitar) { Text("Quitar", color = ErrorRojo) } },
-            dismissButton = { TextButton(onClick = vm::cancelarQuitar) { Text("Cancelar", color = VerdeCenamad) } }
+            dismissButton = { TextButton(onClick = vm::cancelarQuitar) { Text("Cancelar", color = AzulCenamad) } }
         )
     }
 }
@@ -127,16 +127,16 @@ fun AutorizadosScreen(usuario: Usuario, vm: AutorizadosViewModel) {
 @Composable
 private fun FilaAutorizado(autorizado: RutAutorizado, onQuitar: (() -> Unit)?) {
     Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(36.dp).background(VerdeSuave, CircleShape), contentAlignment = Alignment.Center) {
-            Icon(Icons.Outlined.PersonOutline, null, tint = VerdeCenamad, modifier = Modifier.size(18.dp))
+        Box(Modifier.size(36.dp).background(AzulSuave, CircleShape), contentAlignment = Alignment.Center) {
+            Icon(Icons.Outlined.PersonOutline, null, tint = AzulCenamad, modifier = Modifier.size(18.dp))
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(autorizado.nombre, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = TextoPrincipal)
             Text("${autorizado.run} · ${autorizado.cargo}", fontSize = 11.sp, color = TextoSecundario)
         }
-        Box(Modifier.background(MaderaSuave, RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 3.dp)) {
-            Text(autorizado.rol.etiqueta, fontSize = 10.sp, color = MaderaCenamad)
+        Box(Modifier.background(GrisSuave, RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 3.dp)) {
+            Text(autorizado.rol.etiqueta, fontSize = 10.sp, color = GrisCenamad)
         }
         if (onQuitar != null) {
             IconButton(onClick = onQuitar) {

@@ -66,11 +66,11 @@ import com.example.myapp.model.Usuario
 import com.example.myapp.ui.theme.BordeCampo
 import com.example.myapp.ui.theme.ErrorRojo
 import com.example.myapp.ui.theme.FondoCampo
-import com.example.myapp.ui.theme.MaderaCenamad
+import com.example.myapp.ui.theme.GrisCenamad
 import com.example.myapp.ui.theme.TextoPrincipal
 import com.example.myapp.ui.theme.TextoSecundario
-import com.example.myapp.ui.theme.VerdeCenamad
-import com.example.myapp.ui.theme.VerdeSuave
+import com.example.myapp.ui.theme.AzulCenamad
+import com.example.myapp.ui.theme.AzulSuave
 import com.example.myapp.viewmodel.AdminViewModel
 import com.example.myapp.viewmodel.AutorizadosViewModel
 import com.example.myapp.viewmodel.TrabajadorViewModel
@@ -144,7 +144,7 @@ private fun DialogoEliminar(registro: Asistencia, onConfirmar: () -> Unit, onCan
             TextButton(onClick = onConfirmar) { Text("Eliminar", color = ErrorRojo) }
         },
         dismissButton = {
-            TextButton(onClick = onCancelar) { Text("Cancelar", color = VerdeCenamad) }
+            TextButton(onClick = onCancelar) { Text("Cancelar", color = AzulCenamad) }
         }
     )
 }
@@ -156,7 +156,7 @@ private fun PanelControl(usuario: Usuario, vm: AdminViewModel) {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
         if (vm.cargando) {
-            LinearProgressIndicator(Modifier.fillMaxWidth(), color = VerdeCenamad)
+            LinearProgressIndicator(Modifier.fillMaxWidth(), color = AzulCenamad)
             Spacer(Modifier.height(8.dp))
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -167,7 +167,7 @@ private fun PanelControl(usuario: Usuario, vm: AdminViewModel) {
                 Text("Este es el estado del equipo hoy", fontSize = 12.sp, color = TextoSecundario)
             }
             IconButton(onClick = vm::cargar, enabled = !vm.cargando) {
-                Icon(Icons.Outlined.Refresh, "Actualizar", tint = VerdeCenamad)
+                Icon(Icons.Outlined.Refresh, "Actualizar", tint = AzulCenamad)
             }
         }
         Spacer(Modifier.height(18.dp))
@@ -176,7 +176,7 @@ private fun PanelControl(usuario: Usuario, vm: AdminViewModel) {
             Spacer(Modifier.height(12.dp))
         }
 
-        Column(Modifier.fillMaxWidth().background(VerdeCenamad, RoundedCornerShape(20.dp)).padding(18.dp)) {
+        Column(Modifier.fillMaxWidth().background(AzulCenamad, RoundedCornerShape(20.dp)).padding(18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.Groups, null, tint = Color.White, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(8.dp))
@@ -225,14 +225,14 @@ private fun PanelControl(usuario: Usuario, vm: AdminViewModel) {
 @Composable
 private fun TarjetaIndicador(valor: String, etiqueta: String, icono: ImageVector, modifier: Modifier) {
     Column(modifier.background(FondoCampo, RoundedCornerShape(14.dp)).border(1.dp, BordeCampo, RoundedCornerShape(14.dp)).padding(12.dp)) {
-        Icon(icono, null, tint = MaderaCenamad, modifier = Modifier.size(18.dp))
+        Icon(icono, null, tint = GrisCenamad, modifier = Modifier.size(18.dp))
         Spacer(Modifier.height(8.dp))
         Text(valor, fontSize = 17.sp, fontWeight = FontWeight.Medium, color = TextoPrincipal)
         Text(etiqueta, fontSize = 10.sp, color = TextoSecundario, lineHeight = 12.sp)
     }
 }
 
-/** Gráfico de barras: personas presentes cada día hábil; la barra de hoy va en color madera. */
+/** Gráfico de barras: personas presentes cada día hábil; la barra de hoy va en gris. */
 @Composable
 private fun GraficoSemana(dias: List<Indicadores.DiaSemana>, totalEquipo: Int) {
     val maximo = maxOf(totalEquipo, dias.maxOfOrNull { it.presentes } ?: 0, 1)
@@ -248,7 +248,7 @@ private fun GraficoSemana(dias: List<Indicadores.DiaSemana>, totalEquipo: Int) {
                     Spacer(Modifier.height(4.dp))
                     Box(
                         Modifier.width(26.dp).height(altura)
-                            .background(if (esHoy) MaderaCenamad else VerdeCenamad, RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp))
+                            .background(if (esHoy) GrisCenamad else AzulCenamad, RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp))
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(dia.etiqueta, fontSize = 11.sp, fontWeight = if (esHoy) FontWeight.SemiBold else FontWeight.Normal, color = TextoPrincipal)
@@ -274,7 +274,7 @@ private fun RegistroManual(vm: AdminViewModel) {
                     onClick = { vm.seleccionarTrabajador(persona.run) },
                     label = { Text(persona.nombre, fontSize = 12.sp) },
                     colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = VerdeSuave, selectedLabelColor = VerdeCenamad
+                        selectedContainerColor = AzulSuave, selectedLabelColor = AzulCenamad
                     )
                 )
             }
@@ -309,7 +309,7 @@ private fun RegistroManual(vm: AdminViewModel) {
             onClick = vm::guardar,
             modifier = Modifier.fillMaxWidth().height(52.dp),
             shape = RoundedCornerShape(10.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = VerdeCenamad)
+            colors = ButtonDefaults.buttonColors(containerColor = AzulCenamad)
         ) {
             Icon(Icons.Outlined.Save, null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
