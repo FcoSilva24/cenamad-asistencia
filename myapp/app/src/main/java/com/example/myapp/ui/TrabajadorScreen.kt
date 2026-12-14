@@ -75,15 +75,6 @@ fun TrabajadorScreen(usuario: Usuario, onCerrarSesion: () -> Unit, vm: Trabajado
     LaunchedEffect(usuario.run) { vm.cargar(usuario) }
     var pestanaActual by rememberSaveable { mutableIntStateOf(PESTANA_INICIO) }
 
-    // 1) Se piden los permisos; 2) si la cámara fue autorizada, se abre; 3) la foto se entrega al ViewModel
-    val abrirCamara = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { foto ->
-        if (foto != null) vm.marcar(foto) else vm.avisar("Registro cancelado: se necesita la foto")
-    }
-    val pedirPermisos = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { respuestas ->
-        if (respuestas[Manifest.permission.CAMERA] == true) abrirCamara.launch(null)
-        else vm.avisar("Sin permiso de cámara no se puede registrar")
-    }
-
     MarcoPrincipal(
         iniciales = usuario.iniciales,
         rol = usuario.rol.etiqueta,
@@ -98,12 +89,7 @@ fun TrabajadorScreen(usuario: Usuario, onCerrarSesion: () -> Unit, vm: Trabajado
         onMensajeVisto = vm::mensajeVisto
     ) { pestana ->
         if (pestana == PESTANA_INICIO) {
-            Inicio(
-                usuario = usuario,
-                vm = vm,
-                onRegistrar = { pedirPermisos.launch(RecursosNativos.PERMISOS_REGISTRO) },
-                onVerHistorial = { pestanaActual = PESTANA_HISTORIAL }
-            )
+            JornadaPersonal(usuario, vm, onVerHistorial = { pestanaActual = PESTANA_HISTORIAL })
         } else {
             HistorialScreen(
                 titulo = "Mi historial", subtitulo = "REGISTROS", registros = vm.historial,
@@ -111,6 +97,26 @@ fun TrabajadorScreen(usuario: Usuario, onCerrarSesion: () -> Unit, vm: Trabajado
             )
         }
     }
+}
+
+/** Saludo, tarjeta para marcar con foto y resumen semanal. La usan el trabajador y el administrador. */
+@Composable
+fun JornadaPersonal(usuario: Usuario, vm: TrabajadorViewModel, onVerHistorial: () -> Unit) {
+    // 1) Se piden los permisos; 2) si la cámara fue autorizada, se abre; 3) la foto se entrega al ViewModel
+    val abrirCamara = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { foto ->
+        if (foto != null) vm.marcar(foto) else vm.avisar("Registro cancelado: se necesita la foto")
+    }
+    val pedirPermisos = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { respuestas ->
+        if (respuestas[Manifest.permission.CAMERA] == true) abrirCamara.launch(null)
+        else vm.avisar("Sin permiso de cámara no se puede registrar")
+    }
+
+    Inicio(
+        usuario = usuario,
+        vm = vm,
+        onRegistrar = { pedirPermisos.launch(RecursosNativos.PERMISOS_REGISTRO) },
+        onVerHistorial = onVerHistorial
+    )
 }
 
 @Composable
